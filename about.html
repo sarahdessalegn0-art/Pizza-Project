@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corner Slice Pizza | About</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f8f5f0;
+      color: #222222;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #9e2a2b;
+      padding: 15px 0;
+    }
+
+    .nav-wrapper {
+      width: 90%;
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shop-name {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.current {
+      background-color: #781d1e;
+    }
+
+    .dropdown {
+      list-style: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #ffffff;
+      min-width: 180px;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+      display: none;
+      z-index: 100;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown li a {
+      color: #222222;
+      font-weight: normal;
+      padding: 10px 14px;
+    }
+
+    .dropdown li a:hover {
+      background-color: #f2ebe1;
+      color: #9e2a2b;
+    }
+
+    .main-container {
+      width: 90%;
+      max-width: 1050px;
+      margin: 30px auto;
+    }
+
+    .story-card {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid #e4ddd3;
+      margin-bottom: 25px;
+    }
+
+    .story-card h1 {
+      color: #9e2a2b;
+      margin-bottom: 12px;
+    }
+
+    p.intro-text {
+      font-size: 16px;
+      color: #444444;
+      margin-bottom: 12px;
+    }
+
+    p.info-text {
+      font-size: 15px;
+      color: #333333;
+      margin-bottom: 10px;
+    }
+
+    .about-row {
+      display: flex;
+      gap: 25px;
+    }
+
+    .about-box {
+      flex: 1;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e4ddd3;
+    }
+
+    .about-box h2 {
+      color: #9e2a2b;
+      margin-bottom: 10px;
+    }
+
+    .shop-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 3px solid transparent;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .shop-photo:hover {
+      transform: scale(1.03);
+      border-color: #9e2a2b;
+    }
+
+    footer {
+      background-color: #2b2b2b;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 0;
+      margin-top: 40px;
+    }
+
+    p.footer-copy {
+      font-size: 14px;
+      color: #e0e0e0;
+    }
+
+    @media (max-width: 768px) {
+      .nav-wrapper {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .dropdown {
+        position: static;
+        border: none;
+        background-color: #781d1e;
+      }
+
+      .dropdown li a {
+        color: #ffffff;
+      }
+
+      .about-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrapper">
+      <a href="index.html" class="shop-name">Corner Slice Pizza</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="menu.html">Menu</a>
+            <ul class="dropdown">
+              <li><a href="menu.html#popular-pizzas">Popular Pizzas</a></li>
+              <li><a href="menu.html#size-prices">Sizes &amp; Prices</a></li>
+              <li><a href="menu.html#sides">Sides &amp; Drinks</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="about.html" class="current">About</a>
+            <ul class="dropdown">
+              <li><a href="about.html#story">Our Story</a></li>
+              <li><a href="about.html#hours">Hours &amp; Location</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div id="story" class="story-card">
+      <h1>About Corner Slice Pizza</h1>
+      <p class="intro-text">We opened Corner Slice Pizza in 2020 with a simple idea: serve good neighborhood pizza without cutting corners on ingredients.</p>
+      <p class="info-text">Our dough rises for two full days before hitting the oven, and we grate our cheese and prep our vegetables in-house every morning.</p>
+    </div>
+
+    <div class="about-row">
+      <div class="about-box">
+        <img src="https://images.pexels.com/photos/905847/pexels-photo-905847.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Inside Corner Slice Pizza dining area" class="shop-photo">
+      </div>
+
+      <div id="hours" class="about-box">
+        <h2>Hours &amp; Location</h2>
+        <p class="info-text"><strong>Location:</strong> 742 Colfax Ave, Denver, CO 80203</p>
+        <p class="info-text"><strong>Tuesday - Thursday:</strong> 11:00 AM - 9:00 PM</p>
+        <p class="info-text"><strong>Friday - Saturday:</strong> 11:00 AM - 10:30 PM</p>
+        <p class="info-text"><strong>Sunday:</strong> 12:00 PM - 8:00 PM</p>
+        <p class="info-text"><strong>Monday:</strong> Closed</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">Corner Slice Pizza | 742 Colfax Ave, Denver, CO | (303) 555-0148</p>
+    </div>
+  </footer>
+</body>
+</html>
