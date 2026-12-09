@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice House Pizza - About</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #faf7f2;
+      color: #222222;
+    }
+
+    .nav {
+      background-color: #a62626;
+      padding: 10px 20px;
+    }
+
+    .nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav li {
+      position: relative;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 10px;
+      display: block;
+    }
+
+    .nav a:hover {
+      background-color: #7d1b1b;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      border: 1px solid #cccccc;
+      min-width: 150px;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .submenu a {
+      color: #222222;
+      font-weight: normal;
+    }
+
+    .submenu a:hover {
+      background-color: #f0e6dc;
+    }
+
+    .nav li:hover .submenu {
+      display: flex;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #dddddd;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    p.big-p {
+      font-size: 18px;
+      color: #333333;
+    }
+
+    p.small-p {
+      font-size: 15px;
+      color: #555555;
+    }
+
+    .pizza-img {
+      width: 280px;
+      height: 190px;
+      border: 3px solid #dddddd;
+      margin-right: 15px;
+    }
+
+    .pizza-img:hover {
+      border-color: #a62626;
+      transform: scale(1.03);
+    }
+
+    .footer {
+      background-color: #222222;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .nav ul {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .submenu {
+        position: static;
+      }
+
+      .pizza-img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="menu.html">Menu</a>
+        <ul class="submenu">
+          <li><a href="menu.html">Pizzas</a></li>
+          <li><a href="menu.html">Prices</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="about.html">About</a>
+        <ul class="submenu">
+          <li><a href="about.html">Our Shop</a></li>
+          <li><a href="about.html">Hours</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="box">
+      <h1>About Us</h1>
+      <p class="big-p">Slice House Pizza is a local pizza shop for friendly service and classic pies.</p>
+      <p class="small-p">The Hours: Tue - Thu 11am - 9pm, Fri - Sat 11am - 10pm, Sun 12pm - 8pm, Mon Closed.</p>
+      <img src="pizza2.jpg" alt="Margherita pizza" class="pizza-img">
+      <img src="pizza4.jpg" alt="Pizza slices on a tray" class="pizza-img">
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Slice House Pizza - Denver, CO</p>
+  </div>
+</body>
+</html>

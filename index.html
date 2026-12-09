@@ -3,274 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corner Slice Pizza | Home</title>
+  <title>Slice House Pizza - Home</title>
   <style>
-    * {
-      box-sizing: border-box;
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #faf7f2;
+      color: #222222;
+    }
+
+    .nav {
+      background-color: #a62626;
+      padding: 10px 20px;
+    }
+
+    .nav ul {
+      list-style: none;
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f8f5f0;
-      color: #222222;
-      line-height: 1.6;
-    }
-
-    /* Navigation Bar */
-    header {
-      background-color: #9e2a2b;
-      padding: 15px 0;
-    }
-
-    .nav-wrapper {
-      width: 90%;
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .shop-name {
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      list-style: none;
       display: flex;
       gap: 20px;
     }
 
-    .nav-links li {
+    .nav li {
       position: relative;
     }
 
-    .nav-links a {
-      color: #ffffff;
+    .nav a {
+      color: white;
       text-decoration: none;
       font-weight: bold;
-      padding: 8px 12px;
+      padding: 6px 10px;
       display: block;
-      border-radius: 4px;
     }
 
-    .nav-links a:hover,
-    .nav-links a.current {
-      background-color: #781d1e;
+    .nav a:hover {
+      background-color: #7d1b1b;
     }
 
-    /* Submenu Styling */
-    .dropdown {
-      list-style: none;
+    .submenu {
+      display: none;
       position: absolute;
       top: 100%;
       left: 0;
-      background-color: #ffffff;
-      min-width: 180px;
-      border: 1px solid #dddddd;
-      border-radius: 4px;
-      display: none;
-      z-index: 100;
+      background-color: white;
+      border: 1px solid #cccccc;
+      min-width: 150px;
+      flex-direction: column;
+      gap: 0;
     }
 
-    .nav-links li:hover .dropdown {
-      display: block;
-    }
-
-    .dropdown li a {
+    .submenu a {
       color: #222222;
       font-weight: normal;
-      padding: 10px 14px;
     }
 
-    .dropdown li a:hover {
-      background-color: #f2ebe1;
-      color: #9e2a2b;
+    .submenu a:hover {
+      background-color: #f0e6dc;
     }
 
-    /* Main Content */
-    .main-container {
-      width: 90%;
-      max-width: 1050px;
-      margin: 30px auto;
-    }
-
-    .welcome-box {
-      background-color: #ffffff;
-      padding: 35px 25px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid #e4ddd3;
-      margin-bottom: 30px;
-    }
-
-    .welcome-box h1 {
-      color: #9e2a2b;
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    p.intro-text {
-      font-size: 17px;
-      color: #444444;
-      max-width: 680px;
-      margin: 0 auto 20px auto;
-    }
-
-    p.info-text {
-      font-size: 15px;
-      color: #333333;
-      margin-top: 8px;
-    }
-
-    .menu-btn {
-      display: inline-block;
-      background-color: #9e2a2b;
-      color: #ffffff;
-      padding: 10px 22px;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 5px;
-    }
-
-    .menu-btn:hover {
-      background-color: #781d1e;
-    }
-
-    .pizza-row {
+    .nav li:hover .submenu {
       display: flex;
-      gap: 25px;
     }
 
-    .pizza-box {
-      flex: 1;
-      background-color: #ffffff;
+    .content {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #dddddd;
       padding: 20px;
-      border-radius: 8px;
-      border: 1px solid #e4ddd3;
+      margin-bottom: 20px;
     }
 
-    .pizza-box h2 {
-      color: #9e2a2b;
-      margin-top: 14px;
-      font-size: 21px;
+    p.big-p {
+      font-size: 18px;
+      color: #333333;
     }
 
-    /* Image Hover CSS Feature */
-    .pizza-photo {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 3px solid transparent;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+    p.small-p {
+      font-size: 15px;
+      color: #555555;
     }
 
-    .pizza-photo:hover {
+    .pizza-img {
+      width: 280px;
+      height: 190px;
+      border: 3px solid #dddddd;
+      margin-right: 15px;
+    }
+
+    .pizza-img:hover {
+      border-color: #a62626;
       transform: scale(1.03);
-      border-color: #9e2a2b;
     }
 
-    footer {
-      background-color: #2b2b2b;
-      color: #ffffff;
+    .footer {
+      background-color: #222222;
+      color: white;
       text-align: center;
-      padding: 18px 0;
-      margin-top: 40px;
+      padding: 12px;
+      margin-top: 30px;
     }
 
-    p.footer-copy {
-      font-size: 14px;
-      color: #e0e0e0;
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .nav-wrapper {
+    @media (max-width: 700px) {
+      .nav ul {
         flex-direction: column;
-        gap: 12px;
+        gap: 5px;
       }
 
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .dropdown {
+      .submenu {
         position: static;
-        border: none;
-        background-color: #781d1e;
       }
 
-      .dropdown li a {
-        color: #ffffff;
-      }
-
-      .pizza-row {
-        flex-direction: column;
+      .pizza-img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrapper">
-      <a href="index.html" class="shop-name">Corner Slice Pizza</a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html" class="current">Home</a></li>
-          <li>
-            <a href="menu.html">Menu</a>
-            <ul class="dropdown">
-              <li><a href="menu.html#popular-pizzas">Popular Pizzas</a></li>
-              <li><a href="menu.html#size-prices">Sizes &amp; Prices</a></li>
-              <li><a href="menu.html#sides">Sides &amp; Drinks</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="about.html">About</a>
-            <ul class="dropdown">
-              <li><a href="about.html#story">Our Story</a></li>
-              <li><a href="about.html#hours">Hours &amp; Location</a></li>
-            </ul>
-          </li>
-          <li><a href="contact.html">Contact</a></li>
+  <div class="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="menu.html">Menu</a>
+        <ul class="submenu">
+          <li><a href="menu.html">Pizzas</a></li>
+          <li><a href="menu.html">Prices</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
+      </li>
+      <li>
+        <a href="about.html">About</a>
+        <ul class="submenu">
+          <li><a href="about.html">Our Shop</a></li>
+          <li><a href="about.html">Hours</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
 
-  <div class="main-container">
-    <div class="welcome-box">
-      <h1>Fresh Dough Made Every Morning</h1>
-      <p class="intro-text">Welcome to Corner Slice Pizza. Stop by for hot brick-oven pies, garlic knots, and cold sodas right in the heart of Denver.</p>
-      <a href="menu.html" class="menu-btn">See Full Menu</a>
-    </div>
-
-    <div class="pizza-row">
-      <div class="pizza-box">
-        <img src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pepperoni pizza out of the oven" class="pizza-photo">
-        <h2>Classic Pepperoni</h2>
-        <p class="info-text">Loaded with crispy pepperoni, whole-milk mozzarella, and our house marinara sauce on a hand-tossed crust.</p>
-      </div>
-
-      <div class="pizza-box">
-        <img src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Margherita pizza with fresh basil" class="pizza-photo">
-        <h2>Fresh Margherita</h2>
-        <p class="info-text">Topped with sliced mozzarella, crushed plum tomatoes, fresh basil leaves, and a light drizzle of olive oil.</p>
-      </div>
+  <div class="content">
+    <div class="box">
+      <h1>Slice House Pizza</h1>
+      <p class="big-p">Fresh dough and house sauce, and hot pizza made daily in Denver.</p>
+      <p class="small-p">Stop in for a slice or bring home a whole pie with family and friends!!</p>
+      <img src="pizza1.jpg" alt="Cheese and pepperoni pizza" class="pizza-img">
+      <img src="pizza2.jpg" alt="Freshly baked pizza with basil" class="pizza-img">
     </div>
   </div>
 
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-copy">Corner Slice Pizza | 742 Colfax Ave, Denver, CO | (303) 555-0148</p>
-    </div>
-  </footer>
+  <div class="footer">
+    <p>Slice House Pizza - Denver, CO</p>
+  </div>
 </body>
+</html>

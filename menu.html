@@ -3,160 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corner Slice Pizza | Menu</title>
+  <title>Slice House Pizza - Menu</title>
   <style>
-    * {
-      box-sizing: border-box;
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #faf7f2;
+      color: #222222;
+    }
+
+    .nav {
+      background-color: #a62626;
+      padding: 10px 20px;
+    }
+
+    .nav ul {
+      list-style: none;
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f8f5f0;
-      color: #222222;
-      line-height: 1.6;
-    }
-
-    header {
-      background-color: #9e2a2b;
-      padding: 15px 0;
-    }
-
-    .nav-wrapper {
-      width: 90%;
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .shop-name {
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      list-style: none;
       display: flex;
       gap: 20px;
     }
 
-    .nav-links li {
+    .nav li {
       position: relative;
     }
 
-    .nav-links a {
-      color: #ffffff;
+    .nav a {
+      color: white;
       text-decoration: none;
       font-weight: bold;
-      padding: 8px 12px;
+      padding: 6px 10px;
       display: block;
-      border-radius: 4px;
     }
 
-    .nav-links a:hover,
-    .nav-links a.current {
-      background-color: #781d1e;
+    .nav a:hover {
+      background-color: #7d1b1b;
     }
 
-    .dropdown {
-      list-style: none;
+    .submenu {
+      display: none;
       position: absolute;
       top: 100%;
       left: 0;
-      background-color: #ffffff;
-      min-width: 180px;
-      border: 1px solid #dddddd;
-      border-radius: 4px;
-      display: none;
-      z-index: 100;
+      background-color: white;
+      border: 1px solid #cccccc;
+      min-width: 150px;
+      flex-direction: column;
+      gap: 0;
     }
 
-    .nav-links li:hover .dropdown {
-      display: block;
-    }
-
-    .dropdown li a {
+    .submenu a {
       color: #222222;
       font-weight: normal;
-      padding: 10px 14px;
     }
 
-    .dropdown li a:hover {
-      background-color: #f2ebe1;
-      color: #9e2a2b;
+    .submenu a:hover {
+      background-color: #f0e6dc;
     }
 
-    .main-container {
-      width: 90%;
-      max-width: 1050px;
-      margin: 30px auto;
-    }
-
-    .section-card {
-      background-color: #ffffff;
-      padding: 25px;
-      border-radius: 8px;
-      border: 1px solid #e4ddd3;
-      margin-bottom: 25px;
-    }
-
-    .section-card h1,
-    .section-card h2 {
-      color: #9e2a2b;
-      margin-bottom: 10px;
-    }
-
-    p.intro-text {
-      font-size: 16px;
-      color: #444444;
-    }
-
-    p.info-text {
-      font-size: 15px;
-      color: #333333;
-      margin-top: 8px;
-    }
-
-    .pizza-row {
+    .nav li:hover .submenu {
       display: flex;
-      gap: 25px;
-      margin-bottom: 25px;
     }
 
-    .pizza-box {
-      flex: 1;
-      background-color: #ffffff;
+    .content {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #dddddd;
       padding: 20px;
-      border-radius: 8px;
-      border: 1px solid #e4ddd3;
+      margin-bottom: 20px;
     }
 
-    .pizza-box h2 {
-      color: #9e2a2b;
-      margin-top: 12px;
-      font-size: 20px;
+    p.big-p {
+      font-size: 18px;
+      color: #333333;
     }
 
-    .pizza-photo {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 3px solid transparent;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+    p.small-p {
+      font-size: 15px;
+      color: #555555;
     }
 
-    .pizza-photo:hover {
+    .pizza-img {
+      width: 280px;
+      height: 190px;
+      border: 3px solid #dddddd;
+      margin-right: 15px;
+    }
+
+    .pizza-img:hover {
+      border-color: #a62626;
       transform: scale(1.03);
-      border-color: #9e2a2b;
     }
 
-    /* Menu Table */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -164,163 +108,103 @@
     }
 
     th, td {
-      border: 1px solid #dddddd;
-      padding: 12px;
+      border: 1px solid #bbbbbb;
+      padding: 10px;
       text-align: left;
     }
 
     th {
-      background-color: #9e2a2b;
-      color: #ffffff;
+      background-color: #a62626;
+      color: white;
     }
 
-    tr:nth-child(even) {
-      background-color: #f9f6f2;
-    }
-
-    footer {
-      background-color: #2b2b2b;
-      color: #ffffff;
+    .footer {
+      background-color: #222222;
+      color: white;
       text-align: center;
-      padding: 18px 0;
-      margin-top: 40px;
+      padding: 12px;
+      margin-top: 30px;
     }
 
-    p.footer-copy {
-      font-size: 14px;
-      color: #e0e0e0;
-    }
-
-    @media (max-width: 768px) {
-      .nav-wrapper {
+    @media (max-width: 700px) {
+      .nav ul {
         flex-direction: column;
-        gap: 12px;
+        gap: 5px;
       }
 
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .dropdown {
+      .submenu {
         position: static;
-        border: none;
-        background-color: #781d1e;
       }
 
-      .dropdown li a {
-        color: #ffffff;
-      }
-
-      .pizza-row {
-        flex-direction: column;
-      }
-
-      th, td {
-        padding: 8px;
-        font-size: 14px;
+      .pizza-img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrapper">
-      <a href="index.html" class="shop-name">Corner Slice Pizza</a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li>
-            <a href="menu.html" class="current">Menu</a>
-            <ul class="dropdown">
-              <li><a href="menu.html#popular-pizzas">Popular Pizzas</a></li>
-              <li><a href="menu.html#size-prices">Sizes &amp; Prices</a></li>
-              <li><a href="menu.html#sides">Sides &amp; Drinks</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="about.html">About</a>
-            <ul class="dropdown">
-              <li><a href="about.html#story">Our Story</a></li>
-              <li><a href="about.html#hours">Hours &amp; Location</a></li>
-            </ul>
-          </li>
-          <li><a href="contact.html">Contact</a></li>
+  <div class="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="menu.html">Menu</a>
+        <ul class="submenu">
+          <li><a href="menu.html">Pizzas</a></li>
+          <li><a href="menu.html">Prices</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
+      </li>
+      <li>
+        <a href="about.html">About</a>
+        <ul class="submenu">
+          <li><a href="about.html">Our Shop</a></li>
+          <li><a href="about.html">Hours</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
 
-  <div class="main-container">
-    <div id="popular-pizzas" class="section-card">
-      <h1>Our Menu</h1>
-      <p class="intro-text">All pizzas are baked fresh when you order. Gluten-free crust is available for any 12-inch pizza.</p>
-    </div>
+  <div class="content">
+    <div class="box">
+      <h1>Pizza Menu</h1>
+      <p class="big-p">Choose from a classic cheese, pepperoni, veggie, or supreme.</p>
+      <p class="small-p">Toppings are pepperoni, sausage, mushrooms, peppers, onions, and olives.</p>
+      <img src="pizza1.jpg" alt="Pepperoni pizza" class="pizza-img">
+      <img src="pizza3.jpg" alt="Veggie pizza" class="pizza-img">
 
-    <div class="pizza-row">
-      <div class="pizza-box">
-        <img src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Veggie pizza with peppers and olives" class="pizza-photo">
-        <h2>Garden Veggie</h2>
-        <p class="info-text">Bell peppers, red onions, black olives, mushrooms, and spinach over mozzarella and tomato sauce.</p>
-      </div>
-
-      <div class="pizza-box">
-        <img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Meat lovers pizza" class="pizza-photo">
-        <h2>Butcher Block</h2>
-        <p class="info-text">Pepperoni, Italian sausage, smoked bacon, and ground beef with extra mozzarella cheese.</p>
-      </div>
-    </div>
-
-    <div id="size-prices" class="section-card">
-      <h2>Pizza Sizes &amp; Prices</h2>
-      <p class="info-text">Choose a size below and customize with your favorite toppings.</p>
       <table>
-        <thead>
-          <tr>
-            <th>Pizza Size</th>
-            <th>Number of Slices</th>
-            <th>Cheese Pizza</th>
-            <th>Specialty Pizza</th>
-            <th>Extra Toppings</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>10" Small</td>
-            <td>6 Slices</td>
-            <td>$10.99</td>
-            <td>$13.99</td>
-            <td>$1.25 each</td>
-          </tr>
-          <tr>
-            <td>14" Medium</td>
-            <td>8 Slices</td>
-            <td>$14.99</td>
-            <td>$18.99</td>
-            <td>$1.75 each</td>
-          </tr>
-          <tr>
-            <td>18" Large</td>
-            <td>12 Slices</td>
-            <td>$18.99</td>
-            <td>$23.99</td>
-            <td>$2.25 each</td>
-          </tr>
-        </tbody>
+        <tr>
+          <th>Size</th>
+          <th>Slices</th>
+          <th>Cheese</th>
+          <th>Specialty</th>
+        </tr>
+        <tr>
+          <td>small (10")</td>
+          <td>6</td>
+          <td>$9.99</td>
+          <td>$12.00</td>
+        </tr>
+        <tr>
+          <td>medium (14")</td>
+          <td>8</td>
+          <td>$14.00</td>
+          <td>$18.99</td>
+        </tr>
+        <tr>
+          <td>Large (18")</td>
+          <td>12</td>
+          <td>$18.99</td>
+          <td>$23.99</td>
+        </tr>
       </table>
-    </div>
-
-    <div id="sides" class="section-card">
-      <h2>Sides &amp; Drinks</h2>
-      <p class="info-text"><strong>Garlic Knots (6 pcs):</strong> $5.50 &bull; <strong>House Caesar Salad:</strong> $7.25 &bull; <strong>Fountain Drinks &amp; Iced Tea:</strong> $2.75</p>
     </div>
   </div>
 
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-copy">Corner Slice Pizza | 742 Colfax Ave, Denver, CO | (303) 555-0148</p>
-    </div>
-  </footer>
+  <div class="footer">
+    <p>Slice House Pizza - In Denver, CO</p>
+  </div>
 </body>
 </html>
