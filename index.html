@@ -3,42 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slice House Pizza - Home</title>
+  <title>Bella's Pizza - Home</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       margin: 0;
-      background-color: #faf7f2;
+      background-color: #f7f3ed;
       color: #222222;
     }
 
-    .nav {
-      background-color: #a62626;
-      padding: 10px 20px;
+    .navbar {
+      background-color: #8f2424;
+      padding: 0 25px;
     }
 
-    .nav ul {
+    .nav-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
-      gap: 20px;
+      gap: 10px;
     }
 
-    .nav li {
+    .nav-item {
       position: relative;
     }
 
-    .nav a {
+    .nav-item > a {
+      display: block;
       color: white;
       text-decoration: none;
       font-weight: bold;
-      padding: 6px 10px;
-      display: block;
+      padding: 15px 18px;
     }
 
-    .nav a:hover {
-      background-color: #7d1b1b;
+    .nav-item > a:hover {
+      background-color: #6b1919;
     }
 
     .submenu {
@@ -47,120 +47,180 @@
       top: 100%;
       left: 0;
       background-color: white;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: 165px;
       border: 1px solid #cccccc;
-      min-width: 150px;
-      flex-direction: column;
-      gap: 0;
+      z-index: 10;
     }
 
-    .submenu a {
+    .nav-item:hover .submenu {
+      display: block;
+    }
+
+    .submenu li a {
+      display: block;
       color: #222222;
-      font-weight: normal;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-bottom: 1px solid #eeeeee;
     }
 
-    .submenu a:hover {
-      background-color: #f0e6dc;
+    .submenu li a:hover {
+      background-color: #f3e7dc;
+      color: #8f2424;
     }
 
-    .nav li:hover .submenu {
-      display: flex;
-    }
-
-    .content {
-      max-width: 900px;
-      margin: 25px auto;
+    .page-wrap {
+      max-width: 960px;
+      margin: 30px auto;
       padding: 0 15px;
     }
 
-    .box {
+    .hero-box {
       background-color: white;
+      padding: 30px;
       border: 1px solid #dddddd;
-      padding: 20px;
-      margin-bottom: 20px;
+      border-radius: 6px;
+      text-align: center;
+      margin-bottom: 25px;
     }
 
-    p.big-p {
+    .hero-box h1 {
+      color: #8f2424;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    p.lead-p {
       font-size: 18px;
       color: #333333;
+      margin-bottom: 18px;
     }
 
-    p.small-p {
+    p.card-p {
       font-size: 15px;
       color: #555555;
+      line-height: 1.5;
     }
 
-    .pizza-img {
-      width: 280px;
-      height: 190px;
-      border: 3px solid #dddddd;
-      margin-right: 15px;
+    .btn-link {
+      display: inline-block;
+      background-color: #8f2424;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 4px;
     }
 
-    .pizza-img:hover {
-      border-color: #a62626;
-      transform: scale(1.03);
+    .btn-link:hover {
+      background-color: #6b1919;
+    }
+
+    .photo-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .photo-card {
+      flex: 1;
+      background-color: white;
+      padding: 15px;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+    }
+
+    .photo-card h2 {
+      color: #8f2424;
+      font-size: 20px;
+      margin: 12px 0 6px 0;
+    }
+
+    .food-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 3px solid #e0e0e0;
+    }
+
+    .food-img:hover {
+      border-color: #8f2424;
     }
 
     .footer {
-      background-color: #222222;
+      background-color: #262626;
       color: white;
       text-align: center;
-      padding: 12px;
-      margin-top: 30px;
+      padding: 15px;
+      margin-top: 40px;
     }
 
-    @media (max-width: 700px) {
-      .nav ul {
+    @media (max-width: 768px) {
+      .nav-list {
         flex-direction: column;
-        gap: 5px;
+        gap: 0;
       }
 
       .submenu {
         position: static;
+        border: none;
       }
 
-      .pizza-img {
-        width: 100%;
-        height: auto;
-        margin-bottom: 10px;
+      .photo-row {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
-  <div class="nav">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li>
+  <div class="navbar">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html">Home</a></li>
+      <li class="nav-item">
         <a href="menu.html">Menu</a>
         <ul class="submenu">
-          <li><a href="menu.html">Pizzas</a></li>
-          <li><a href="menu.html">Prices</a></li>
+          <li><a href="menu.html">Specialty Pizzas</a></li>
+          <li><a href="menu.html">Size &amp; Price Table</a></li>
         </ul>
       </li>
-      <li>
+      <li class="nav-item">
         <a href="about.html">About</a>
         <ul class="submenu">
-          <li><a href="about.html">Our Shop</a></li>
-          <li><a href="about.html">Hours</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html">Store Hours</a></li>
         </ul>
       </li>
-      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-item"><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 
-  <div class="content">
-    <div class="box">
-      <h1>Slice House Pizza</h1>
-      <p class="big-p">Fresh dough and house sauce, and hot pizza made daily in Denver.</p>
-      <p class="small-p">Stop in for a slice or bring home a whole pie with family and friends!!</p>
-      <img src="pizza1.jpg" alt="Cheese and pepperoni pizza" class="pizza-img">
-      <img src="pizza2.jpg" alt="Freshly baked pizza with basil" class="pizza-img">
+  <div class="page-wrap">
+    <div class="hero-box">
+      <h1>Bella's Neighborhood Pizza</h1>
+      <p class="lead-p">Hand-tossed dough, rich tomato sauce, and hot pizza baked fresh every day.</p>
+      <a href="menu.html" class="btn-link">View Menu</a>
+    </div>
+
+    <div class="photo-row">
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Pepperoni pizza" class="food-img">
+        <h2>Classic Pepperoni</h2>
+        <p class="card-p">Crispy pepperoni slices with melted mozzarella and our house pizza sauce.</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Margherita pizza" class="food-img">
+        <h2>Cheese &amp; Basil</h2>
+        <p class="card-p">Fresh mozzarella, crushed tomatoes, and basil leaves on a golden crust.</p>
+      </div>
     </div>
   </div>
 
   <div class="footer">
-    <p>Slice House Pizza - Denver, CO</p>
+    <p>Bella's Neighborhood Pizza | 450 Main St, Denver, CO</p>
   </div>
 </body>
 </html>
